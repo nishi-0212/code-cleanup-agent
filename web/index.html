@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Code Cleanup Agent</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">{ }</span>
+      <div>
+        <h1>Code Cleanup Agent</h1>
+        <p class="tagline">Analyze, refactor and review - without touching your original code</p>
+      </div>
+    </div>
+    <div class="chips" id="chips"></div>
+  </header>
+
+  <nav class="steps" id="steps" hidden>
+    <button data-tab="dashboard" class="step active"><span>1</span>Dashboard</button>
+    <button data-tab="issues" class="step"><span>2</span>Issues</button>
+    <button data-tab="review" class="step"><span>3</span>Review changes</button>
+    <button data-tab="verify" class="step"><span>4</span>Verify &amp; download</button>
+    <div class="project-name" id="projectName"></div>
+    <button class="ghost small" id="newProject">New project</button>
+  </nav>
+
+  <main>
+    <section id="upload" class="panel upload-panel">
+      <div class="upload-col">
+      <div class="dropzone" id="dropzone" tabindex="0">
+        <div class="drop-icon" aria-hidden="true">&#8682;</div>
+        <h2>Upload a project</h2>
+        <p>Drop a <strong>.zip</strong> of your project here, or choose individual files or a folder.</p>
+        <div class="upload-buttons">
+          <label class="btn primary">Choose ZIP<input type="file" id="zipInput" accept=".zip" hidden></label>
+          <label class="btn">Choose files<input type="file" id="filesInput" multiple hidden></label>
+          <label class="btn">Choose folder<input type="file" id="folderInput" webkitdirectory multiple hidden></label>
+        </div>
+        <p class="hint" id="limits"></p>
+      </div>
+      <div class="paste-box">
+        <div class="paste-head">
+          <h3>Or paste a few lines of code</h3>
+          <div class="paste-opts">
+            <select id="pasteLang" aria-label="Language">
+              <option value="auto">Auto-detect language</option>
+              <option value="py">Python</option>
+              <option value="js">JavaScript</option>
+              <option value="ts">TypeScript</option>
+              <option value="java">Java</option>
+              <option value="php">PHP</option>
+            </select>
+            <input type="text" id="pasteName" placeholder="file name (optional)" aria-label="File name" spellcheck="false">
+          </div>
+        </div>
+        <textarea id="pasteCode" spellcheck="false" placeholder="Paste a function, a class or a whole file here..."></textarea>
+        <div class="paste-foot">
+          <span class="hint" id="pasteInfo"></span>
+          <div class="paste-actions">
+            <button class="ghost" id="pasteReport" disabled title="Open the detailed multi-step report for this code">Detailed report</button>
+            <button class="primary" id="pasteGo" disabled>Clean code</button>
+          </div>
+        </div>
+      </div>
+      <div class="progress" id="uploadProgress" hidden><div class="bar"></div><span></span></div>
+      <div class="error" id="uploadError" hidden></div>
+      </div>
+      <div class="how">
+        <h3>How it works</h3>
+        <ol>
+          <li><strong>Scan</strong> - the project is extracted safely and every Python, JavaScript, TypeScript, Java and PHP file is analyzed. Nothing in your upload is executed.</li>
+          <li><strong>Report</strong> - duplicate code, complex/long/nested functions, unused imports and variables, naming, error handling and more, explained in plain language.</li>
+          <li><strong>Refactor</strong> - safe rule-based fixes, plus AI refactorings of the worst functions. Each change is syntax-checked and risk-rated.</li>
+          <li><strong>Review</strong> - compare original vs. proposed code and accept or reject each change.</li>
+          <li><strong>Download</strong> - get a new cleaned ZIP and a patch. Your original upload is never modified.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="quick" class="panel" hidden></section>
+    <section id="dashboard" class="panel tab" hidden></section>
+    <section id="issues" class="panel tab" hidden></section>
+    <section id="review" class="panel tab" hidden></section>
+    <section id="verify" class="panel tab" hidden></section>
+  </main>
+
+  <div class="toast" id="toast" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>
