@@ -1,0 +1,14 @@
+# Render Blueprint: New > Blueprint > pick this repo. You will be asked for GROQ_API_KEY.
+services:
+  - type: web
+    name: code-cleanup-agent
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/config
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false          # secret: entered in the Render dashboard, never stored in the repo
+      - key: CLEANUP_ALLOW_TEST_EXECUTION
+        value: "0"           # never run uploaded code on a public server
+      - key: CLEANUP_MAX_UPLOAD_MB
+        value: "25"
